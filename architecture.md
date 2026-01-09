@@ -19,15 +19,16 @@ This document provides an overview of the local Retrieval-Augmented Generation (
 
 ### Text Chunking
 - Used LangChain's RecursiveCharacterTextSplitter for robust, overlap-aware chunking.
-- Configured chunk size and overlap to balance context retention and retrieval efficiency.
+- Configured chunk size and overlap to balance context retention and retrieval efficiency. `Chunk size = 800` is a large enough to preserve meaning and small enough to stay focused. 
 
 ### Embedding Generation
-- Employed SentenceTransformers (all-MiniLM-L6-v2) for generating high-quality text embeddings.
+- Employed SentenceTransformers (all-MiniLM-L6-v2) from Hugging Face for generating high-quality text embeddings.
+- `all-MiniLM-L6-v2` is small and fast and has good semantic quality.
 - Chose this model for its balance of performance and computational efficiency.
 
 ### Vector Storage and Retrieval
 - Used FAISS for local vector storage and similarity search.
-- Chose FAISS for its speed and scalability in handling large embedding datasets.
+- FAISS was chosen as the local vector database because it is lightweight, fast, and easy to run fully offline with minimal setup. It supports efficient nearest-neighbor search over embedding vectors and can be saved as a local index file, which is ideal for a simple CLI-based prototype.  
 - Implemented cosine similarity for effective nearest neighbor search.
 
 ### Prompt Construction
