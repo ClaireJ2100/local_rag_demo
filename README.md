@@ -74,4 +74,5 @@ Other questions to try:
 ## References
 - [Ollama](https://ollama.com/)
 - [SentenceTransformers](https://www.sbert.net/)
+- https://docs.langchain.com/oss/python/integrations/splitters
 - https://github.com/pixegami/rag-tutorial-v2
